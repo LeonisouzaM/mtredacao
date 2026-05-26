@@ -1,0 +1,3762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit Completo — Método Redação</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ══════════════════════════════════════
+   TELA DE LOGIN
+══════════════════════════════════════ */
+#login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(135deg, #0D1F13 0%, #1A2E1F 40%, #0D1F13 100%);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.login-screen-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+}
+
+#login-screen.hidden { display: none; }
+
+.login-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(82,183,136,0.07) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(183,148,58,0.07) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(45,106,79,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.login-wrap {
+  display: flex;
+  max-width: 920px;
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+  position: relative;
+  z-index: 1;
+}
+
+.login-left {
+  background: linear-gradient(160deg, #2D6A4F 0%, #1A3D28 100%);
+  padding: 2.5rem 2.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.login-left::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(82,183,136,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.login-left::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(183,148,58,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.login-brand {
+  position: relative;
+  z-index: 1;
+}
+
+.login-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  color: #F4D58D;
+  margin-bottom: 0.5rem;
+}
+
+.login-logo span { color: #52B788; }
+
+.login-tagline {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.login-features {
+  position: relative;
+  z-index: 1;
+  margin: 2rem 0;
+}
+
+.login-features h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: white;
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+
+.login-features p {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.login-feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.login-feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.8);
+}
+
+.feat-icon {
+  width: 30px;
+  height: 30px;
+  background: rgba(82,183,136,0.2);
+  border: 1px solid rgba(82,183,136,0.3);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.login-testimonial {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 1.5rem;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(4px);
+}
+
+.login-testimonial-stars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 0.9rem;
+  color: #F4D58D;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+}
+
+.login-testimonial-quote {
+  font-size: 1.55rem;
+  color: rgba(82,183,136,0.4);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+}
+
+.login-testimonial p {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 1.1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+}
+
+.test-result-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(82,183,136,0.18);
+  border: 1px solid rgba(82,183,136,0.3);
+  border-radius: 100px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #52B788;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  display: block;
+  width: fit-content;
+}
+
+.test-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.test-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid rgba(82,183,136,0.5);
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.test-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.test-info strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.95);
+  letter-spacing: 0.01em;
+}
+
+.test-info span {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 1px;
+  display: block;
+}
+
+.test-info .test-result {
+  font-size: 0.72rem;
+  color: #52B788;
+  font-weight: 600;
+  margin-top: 3px;
+  display: block;
+}
+
+.login-right {
+  background: #FAFAF5;
+  padding: 3rem 2.5rem;
+  width: 380px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-right h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: #1A2E1F;
+  margin-bottom: 0.4rem;
+}
+
+.login-right > p {
+  font-size: 0.87rem;
+  color: #6B7280;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+.login-form-group {
+  margin-bottom: 1.25rem;
+}
+
+.login-form-group label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #2D6A4F;
+  margin-bottom: 0.5rem;
+}
+
+.login-form-group input {
+  width: 100%;
+  background: white;
+  border: 1.5px solid rgba(45,106,79,0.2);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  color: #1A2E1F;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-form-group input:focus {
+  border-color: #2D6A4F;
+  box-shadow: 0 0 0 3px rgba(45,106,79,0.1);
+}
+
+.login-form-group input::placeholder { color: #9CA3AF; }
+
+.login-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #2D6A4F 0%, #1E4D35 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.login-btn:hover {
+  background: linear-gradient(135deg, #1E4D35, #132E1F);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(45,106,79,0.3);
+}
+
+.login-btn:active { transform: translateY(0); }
+
+.login-error {
+  display: none;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.83rem;
+  color: #DC2626;
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.login-error.show { display: block; }
+
+.login-secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+  font-size: 0.75rem;
+  color: #9CA3AF;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(45,106,79,0.15);
+}
+
+.login-divider span {
+  font-size: 0.72rem;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.login-order-hint {
+  background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
+  border: 1px solid rgba(45,106,79,0.2);
+  border-radius: 10px;
+  padding: 1rem;
+  font-size: 0.82rem;
+  color: #1A2E1F;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.login-order-hint strong { color: #2D6A4F; }
+
+@media (max-width: 720px) {
+  .login-left { display: none; }
+  .login-right { width: 100%; padding: 2rem 1.5rem; }
+  .login-wrap { border-radius: 16px; }
+  .login-screen-inner { padding: 1rem; }
+}
+
+:root {
+  --verde: #2D6A4F;
+  --verde-claro: #52B788;
+  --verde-menta: #D8F3DC;
+  --dourado: #B7943A;
+  --dourado-claro: #F4D58D;
+  --creme: #FAFAF5;
+  --escuro: #1A2E1F;
+  --cinza: #6B7280;
+  --branco: #FFFFFF;
+  --sombra: 0 4px 24px rgba(45,106,79,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--creme);
+  color: var(--escuro);
+  min-height: 100vh;
+}
+
+/* ─── HEADER ─── */
+.header {
+  background: var(--escuro);
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--dourado-claro);
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+}
+
+.logo span { color: var(--verde-claro); }
+
+.nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.5);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.nav-btn:hover { color: white; background: rgba(255,255,255,0.08); }
+.nav-btn.active { color: var(--dourado-claro); background: rgba(183,148,58,0.15); }
+
+/* ─── PÁGINAS ─── */
+.page { display: none; animation: fadeUp 0.4s ease; }
+.page.active { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════
+   E-BOOK
+══════════════════════════════════════ */
+.ebook-hero {
+  background: linear-gradient(135deg, var(--escuro) 0%, #1E3D2A 50%, #2D6A4F 100%);
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.ebook-hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.ebook-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; right: -80px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(183,148,58,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(82,183,136,0.2);
+  border: 1px solid rgba(82,183,136,0.4);
+  color: var(--verde-claro);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.35rem 1rem;
+  border-radius: 100px;
+  margin-bottom: 1.5rem;
+}
+
+.ebook-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: var(--branco);
+  line-height: 1.15;
+  max-width: 700px;
+  margin: 0 auto 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.ebook-hero h1 em {
+  font-style: italic;
+  color: var(--dourado-claro);
+}
+
+.ebook-hero p {
+  color: rgba(255,255,255,0.65);
+  font-size: 1.05rem;
+  max-width: 500px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--dourado-claro);
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Capítulos */
+.ebook-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--verde);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--escuro);
+  margin-bottom: 2rem;
+  line-height: 1.3;
+}
+
+.chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.chapter {
+  background: var(--branco);
+  border: 1px solid rgba(45,106,79,0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.chapter:hover {
+  box-shadow: var(--sombra);
+}
+
+.chapter-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.chapter-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--verde);
+  background: var(--verde-menta);
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  min-width: 36px;
+  text-align: center;
+}
+
+.chapter-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.chapter-arrow {
+  color: var(--verde);
+  font-size: 1.1rem;
+  transition: transform 0.3s;
+}
+
+.chapter.open .chapter-arrow { transform: rotate(180deg); }
+
+.chapter-body {
+  display: none;
+  padding: 0 1.5rem 1.5rem;
+  border-top: 1px solid rgba(45,106,79,0.08);
+}
+
+.chapter.open .chapter-body { display: block; }
+
+.chapter-body p {
+  color: var(--cinza);
+  line-height: 1.75;
+  font-size: 0.92rem;
+  margin-bottom: 1rem;
+}
+
+.chapter-body p:last-child { margin-bottom: 0; }
+
+.highlight-box {
+  background: var(--verde-menta);
+  border-left: 3px solid var(--verde);
+  border-radius: 0 8px 8px 0;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-size: 0.88rem;
+  color: var(--escuro);
+  line-height: 1.6;
+}
+
+.gold-box {
+  background: linear-gradient(135deg, #FEF9EC, #FFF3CC);
+  border: 1px solid var(--dourado-claro);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin: 1rem 0;
+}
+
+.gold-box strong {
+  display: block;
+  color: var(--dourado);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.tip-list {
+  list-style: none;
+  margin: 0.75rem 0;
+}
+
+.tip-list li {
+  padding: 0.4rem 0;
+  color: var(--cinza);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.tip-list li::before {
+  content: '→';
+  color: var(--verde-claro);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════
+   CHECKLIST
+══════════════════════════════════════ */
+.checklist-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.checklist-intro {
+  background: linear-gradient(135deg, var(--verde) 0%, #1E4D35 100%);
+  border-radius: 16px;
+  padding: 2.5rem;
+  color: white;
+  margin-bottom: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.checklist-intro::after {
+  content: '✓';
+  position: absolute;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 8rem;
+  color: rgba(255,255,255,0.05);
+  font-weight: 900;
+}
+
+.checklist-intro h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  margin-bottom: 0.5rem;
+}
+
+.checklist-intro p {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.progress-bar-wrap {
+  margin-top: 1.5rem;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 0.4rem;
+}
+
+.progress-track {
+  background: rgba(255,255,255,0.15);
+  border-radius: 100px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: var(--verde-claro);
+  height: 100%;
+  border-radius: 100px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+.checklist-group {
+  background: var(--branco);
+  border: 1px solid rgba(45,106,79,0.1);
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.group-header {
+  background: var(--escuro);
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.group-icon {
+  font-size: 1.1rem;
+}
+
+.group-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--dourado-claro);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(45,106,79,0.06);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.check-item:last-child { border-bottom: none; }
+.check-item:hover { background: #f9fdf9; }
+.check-item.checked { background: #f0faf4; }
+
+.check-box {
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(45,106,79,0.3);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all 0.2s;
+}
+
+.check-item.checked .check-box {
+  background: var(--verde);
+  border-color: var(--verde);
+}
+
+.check-mark {
+  color: white;
+  font-size: 0.75rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.check-item.checked .check-mark { opacity: 1; }
+
+.check-label {
+  flex: 1;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--escuro);
+}
+
+.check-item.checked .check-label {
+  text-decoration: line-through;
+  color: var(--cinza);
+}
+
+.check-note {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--cinza);
+  margin-top: 0.2rem;
+  font-style: italic;
+}
+
+.btn-reset {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 1px solid rgba(45,106,79,0.3);
+  color: var(--verde);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 0.5rem;
+}
+
+.btn-reset:hover { background: var(--verde-menta); }
+
+/* ══════════════════════════════════════
+   TEMPLATES
+══════════════════════════════════════ */
+.templates-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.template-card {
+  background: var(--branco);
+  border: 1px solid rgba(45,106,79,0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: all 0.25s;
+  cursor: pointer;
+}
+
+.template-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(45,106,79,0.15);
+}
+
+.card-color {
+  height: 6px;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--verde);
+  margin-bottom: 0.6rem;
+}
+
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--escuro);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.card-desc {
+  font-size: 0.83rem;
+  color: var(--cinza);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.btn-use {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--verde-menta);
+  color: var(--verde);
+  border: none;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-use:hover { background: var(--verde); color: white; }
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,20,15,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--branco);
+  border-radius: 16px;
+  max-width: 640px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.modal-header {
+  background: var(--escuro);
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-radius: 16px 16px 0 0;
+}
+
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--branco);
+}
+
+.modal-subtitle {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 0.2rem;
+}
+
+.modal-close {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.modal-close:hover { background: rgba(255,255,255,0.2); }
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.template-field {
+  margin-bottom: 1.25rem;
+}
+
+.field-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--verde);
+  margin-bottom: 0.4rem;
+}
+
+.field-text {
+  background: var(--creme);
+  border: 1px solid rgba(45,106,79,0.15);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: var(--escuro);
+  width: 100%;
+  white-space: pre-wrap;
+}
+
+.placeholder-tag {
+  display: inline-block;
+  background: var(--dourado-claro);
+  color: var(--escuro);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78em;
+  font-weight: 500;
+}
+
+.btn-copy {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--verde);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 0.5rem;
+}
+
+.btn-copy:hover { background: #1E4D35; }
+.btn-copy.copied { background: var(--dourado); }
+
+/* ─── FOOTER ─── */
+.footer {
+  background: var(--escuro);
+  text-align: center;
+  padding: 2rem;
+  margin-top: 4rem;
+}
+
+.footer p {
+  color: rgba(255,255,255,0.3);
+  font-size: 0.78rem;
+}
+
+.footer strong { color: var(--dourado-claro); }
+
+/* ══════════════════════════════════════
+   MAPA DE PLATAFORMAS
+══════════════════════════════════════ */
+.mapa-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.mapa-hero {
+  background: linear-gradient(135deg, #1A2E1F 0%, #2D4A35 60%, #3A6B4F 100%);
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.mapa-hero::after {
+  content: '🗺️';
+  position: absolute;
+  right: 2rem; top: 50%;
+  transform: translateY(-50%);
+  font-size: 6rem;
+  opacity: 0.12;
+}
+
+.mapa-hero h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.mapa-hero p { color: rgba(255,255,255,0.65); font-size: 0.95rem; line-height: 1.6; }
+
+.plataforma-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.plataforma-card {
+  background: var(--branco);
+  border: 1px solid rgba(45,106,79,0.12);
+  border-radius: 16px;
+  padding: 0;
+  transition: all 0.25s;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.plataforma-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(45,106,79,0.18);
+  border-color: rgba(45,106,79,0.3);
+}
+
+.plat-header {
+  padding: 1.5rem 1.5rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(45,106,79,0.06);
+}
+
+.plat-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.plat-icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+
+.plat-header-info { flex: 1; }
+
+.plat-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--escuro);
+  margin-bottom: 0.3rem;
+  line-height: 1.2;
+}
+
+.plat-tipo {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 100px;
+  display: inline-block;
+}
+
+.tipo-gratuito { background: #DCFCE7; color: #15803D; }
+.tipo-pago     { background: #FEF9C3; color: #B45309; }
+.tipo-ambos    { background: #EDE9FE; color: #6D28D9; }
+
+.plat-body { padding: 1rem 1.5rem 1.25rem; flex: 1; display: flex; flex-direction: column; }
+
+.plat-desc { font-size: 0.85rem; color: var(--cinza); line-height: 1.6; margin-bottom: 1rem; flex: 1; }
+
+.plat-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+
+.plat-tag {
+  font-size: 0.72rem;
+  background: var(--verde-menta);
+  color: var(--verde);
+  border-radius: 6px;
+  padding: 0.2rem 0.55rem;
+  font-weight: 500;
+}
+
+.plat-avaliacao {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  color: var(--cinza);
+}
+
+.estrelas { color: #F59E0B; letter-spacing: -1px; }
+
+.plat-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.5rem;
+  background: linear-gradient(135deg, var(--verde-menta), #C8EDD6);
+  border-top: 1px solid rgba(45,106,79,0.1);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--verde);
+  transition: background 0.2s;
+}
+
+.plataforma-card:hover .plat-cta {
+  background: linear-gradient(135deg, var(--verde), #1E4D35);
+  color: white;
+}
+
+/* ── MODAL PLATAFORMA ── */
+.plat-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,20,15,0.75);
+  backdrop-filter: blur(6px);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.plat-modal-overlay.open { display: flex; }
+
+.plat-modal {
+  background: var(--branco);
+  border-radius: 20px;
+  max-width: 720px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.plat-modal-header {
+  position: relative;
+  padding: 2rem 2rem 1.5rem;
+  border-bottom: 1px solid rgba(45,106,79,0.1);
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.plat-modal-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.plat-modal-title { flex: 1; }
+
+.plat-modal-title h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--escuro);
+  margin-bottom: 0.3rem;
+}
+
+.plat-modal-title p {
+  font-size: 0.85rem;
+  color: var(--cinza);
+}
+
+.plat-modal-close {
+  background: rgba(45,106,79,0.1);
+  border: none;
+  color: var(--verde);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.plat-modal-close:hover { background: rgba(45,106,79,0.2); }
+
+.plat-modal-body {
+  padding: 1.75rem 2rem;
+}
+
+.plat-section {
+  margin-bottom: 1.75rem;
+}
+
+.plat-section-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--verde);
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.plat-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(45,106,79,0.15);
+}
+
+.plat-step {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+  align-items: flex-start;
+}
+
+.plat-step-num {
+  width: 28px;
+  height: 28px;
+  background: var(--verde);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.plat-step-content {
+  flex: 1;
+}
+
+.plat-step-content strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--escuro);
+  margin-bottom: 0.25rem;
+}
+
+.plat-step-content p {
+  font-size: 0.84rem;
+  color: var(--cinza);
+  line-height: 1.65;
+}
+
+.plat-tip-box {
+  background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
+  border: 1px solid rgba(45,106,79,0.2);
+  border-left: 4px solid var(--verde);
+  border-radius: 0 10px 10px 0;
+  padding: 1rem 1.25rem;
+  font-size: 0.86rem;
+  color: var(--escuro);
+  line-height: 1.65;
+  margin: 1rem 0;
+}
+
+.plat-gold-box {
+  background: linear-gradient(135deg, #FEF9EC, #FFF3CC);
+  border: 1px solid rgba(183,148,58,0.3);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin: 1rem 0;
+}
+
+.plat-gold-box strong {
+  display: block;
+  color: var(--dourado);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.6rem;
+}
+
+.plat-script {
+  background: var(--escuro);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  margin: 0.75rem 0;
+}
+
+.plat-script pre {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.87rem;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.plat-script-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--verde-claro);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.plat-copy-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(82,183,136,0.2);
+  border: 1px solid rgba(82,183,136,0.3);
+  color: var(--verde-claro);
+  border-radius: 7px;
+  padding: 0.3rem 0.7rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.plat-copy-btn:hover { background: rgba(82,183,136,0.35); }
+.plat-copy-btn.copied { background: rgba(82,183,136,0.4); color: white; }
+
+.plat-stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.plat-stat-card {
+  background: var(--creme);
+  border: 1px solid rgba(45,106,79,0.1);
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.plat-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--verde);
+  display: block;
+}
+
+.plat-stat-label {
+  font-size: 0.72rem;
+  color: var(--cinza);
+  margin-top: 0.2rem;
+}
+
+.plat-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.plat-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.87rem;
+  color: var(--escuro);
+  line-height: 1.5;
+}
+
+.plat-checklist li::before {
+  content: '✓';
+  color: var(--verde);
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ══════════════════════════════════════
+   PLANILHA DE METAS
+══════════════════════════════════════ */
+.planilha-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.planilha-hero {
+  background: linear-gradient(135deg, #B7943A 0%, #8B6914 100%);
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.planilha-hero::after {
+  content: '📊';
+  position: absolute;
+  right: 2rem; top: 50%;
+  transform: translateY(-50%);
+  font-size: 6rem;
+  opacity: 0.15;
+}
+
+.planilha-hero h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; margin-bottom: 0.5rem; }
+.planilha-hero p  { color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.6; }
+
+.meta-configs {
+  background: var(--branco);
+  border: 1px solid rgba(183,148,58,0.2);
+  border-radius: 14px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.meta-configs h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  margin-bottom: 1.25rem;
+  color: var(--escuro);
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.config-item label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dourado);
+  margin-bottom: 0.4rem;
+}
+
+.config-item input {
+  width: 100%;
+  background: var(--creme);
+  border: 1px solid rgba(183,148,58,0.3);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: var(--escuro);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.config-item input:focus { border-color: var(--dourado); }
+
+.btn-calcular {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--dourado);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.75rem 1.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 1.25rem;
+}
+
+.btn-calcular:hover { background: #8B6914; }
+
+.resultado-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.resultado-card {
+  background: var(--branco);
+  border: 1px solid rgba(45,106,79,0.1);
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.resultado-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--verde);
+  display: block;
+}
+
+.resultado-label {
+  font-size: 0.78rem;
+  color: var(--cinza);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.2rem;
+}
+
+.registro-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--branco);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(45,106,79,0.1);
+}
+
+.registro-table th {
+  background: var(--escuro);
+  color: var(--dourado-claro);
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.registro-table td {
+  padding: 0.8rem 1rem;
+  font-size: 0.87rem;
+  border-bottom: 1px solid rgba(45,106,79,0.06);
+  color: var(--escuro);
+}
+
+.registro-table tr:last-child td { border-bottom: none; }
+.registro-table tr:hover td { background: #f9fdf9; }
+
+.badge-pago   { background: #DCFCE7; color: #15803D; font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 100px; font-weight: 600; }
+.badge-pend   { background: #FEF9C3; color: #B45309; font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 100px; font-weight: 600; }
+
+.add-row-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--verde-menta);
+  color: var(--verde);
+  border: none;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 0.75rem;
+}
+
+.add-row-btn:hover { background: var(--verde); color: white; }
+
+/* ══════════════════════════════════════
+   GUIA DE APROVAÇÃO RÁPIDA
+══════════════════════════════════════ */
+.guia-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.guia-hero {
+  background: linear-gradient(135deg, #7C3AED 0%, #4C1D95 100%);
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.guia-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.badge-gratis {
+  display: inline-block;
+  background: #F59E0B;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: 1rem;
+}
+
+.guia-hero h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; margin-bottom: 0.5rem; }
+.guia-hero p  { color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.6; }
+
+.estrategia-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.estrategia {
+  background: var(--branco);
+  border: 1px solid rgba(124,58,237,0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+.estrategia:hover { box-shadow: 0 6px 24px rgba(124,58,237,0.1); }
+
+.est-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+}
+
+.est-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  background: #EDE9FE;
+  color: #6D28D9;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  min-width: 36px;
+  text-align: center;
+}
+
+.est-title { font-weight: 600; font-size: 0.95rem; flex: 1; }
+.est-arrow { color: #7C3AED; font-size: 1rem; transition: transform 0.3s; }
+.estrategia.open .est-arrow { transform: rotate(180deg); }
+
+.est-body {
+  display: none;
+  padding: 0 1.5rem 1.5rem;
+  border-top: 1px solid rgba(124,58,237,0.08);
+}
+
+.estrategia.open .est-body { display: block; }
+
+.est-body p {
+  color: var(--cinza);
+  line-height: 1.75;
+  font-size: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.purple-box {
+  background: #F5F3FF;
+  border-left: 3px solid #7C3AED;
+  border-radius: 0 8px 8px 0;
+  padding: 1rem 1.25rem;
+  font-size: 0.87rem;
+  color: var(--escuro);
+  line-height: 1.65;
+  margin: 0.75rem 0;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--creme); }
+::-webkit-scrollbar-thumb { background: rgba(45,106,79,0.3); border-radius: 100px; }
+
+@media (max-width: 600px) {
+  .hero-stats { gap: 1.5rem; }
+  .nav-btn { padding: 0.5rem 0.6rem; font-size: 0.72rem; }
+  .logo { font-size: 1.05rem; }
+  .template-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TELA DE LOGIN -->
+<div id="login-screen">
+  <div class="login-bg-pattern"></div>
+  <div class="login-screen-inner">
+    <div class="login-wrap">
+    <div class="login-left">
+      <div class="login-brand">
+        <div class="login-logo">Redação<span>.</span></div>
+        <div class="login-tagline">Método Completo para Professores</div>
+      </div>
+
+      <div class="login-features">
+        <h3>Tudo que você precisa para começar a faturar</h3>
+        <p>Acesse o kit completo que mais de 2.300 professores já usam para gerar renda extra corrigindo redações.</p>
+        <ul class="login-feature-list">
+          <li><div class="feat-icon">📚</div> E-book com método completo de correção</li>
+          <li><div class="feat-icon">✅</div> Checklist interativo com 25 pontos</li>
+          <li><div class="feat-icon">📋</div> Templates prontos para WhatsApp</li>
+          <li><div class="feat-icon">🗺️</div> Mapa com 8 plataformas para captar alunos</li>
+          <li><div class="feat-icon">📊</div> Planilha de metas e ganhos</li>
+          <li><div class="feat-icon">🎁</div> Bônus: Guia de aprovação rápida</li>
+        </ul>
+      </div>
+
+      <div class="login-testimonial">
+        <div class="login-testimonial-stars">★★★★★</div>
+        <div class="login-testimonial-quote">“</div>
+        <p>Antes do kit, eu corrigia redações de graça e não sabia como cobrar. Em menos de 2 semanas, fechei meus primeiros 3 pacotes. O método é claro, os templates funcionam de verdade e o suporte da comunidade faz toda a diferença.”</p>
+        <div class="test-result-badge">✔ Faturou R$390 na primeira semana</div>
+        <div class="test-author">
+          <div class="test-avatar">
+            <img src="marcela.png" alt="Marcela Rodrigues" onerror="this.parentElement.style.background='linear-gradient(135deg,#52B788,#2D6A4F)';this.parentElement.innerHTML='<span style=\'display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:white;font-weight:700;font-size:1.1rem;font-family:Cormorant Garamond,serif\'>M</span>';">
+          </div>
+          <div class="test-info">
+            <strong>Marcela Rodrigues</strong>
+            <span>Professora de Língua Portuguesa</span>
+            <span class="test-result">São Paulo • Aluna desde março/2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-right">
+      <h2>Acessar meu kit</h2>
+      <p>Digite o e-mail usado na compra para desbloquear todo o conteúdo.</p>
+
+      <div class="login-form-group">
+        <label for="login-email">E-mail de compra</label>
+        <input type="email" id="login-email" placeholder="seu@email.com" autocomplete="email">
+      </div>
+
+      <button class="login-btn" onclick="doLogin()">
+        🔓 Acessar meu kit agora
+      </button>
+
+      <div class="login-error" id="login-error">
+        ⚠️ E-mail não encontrado. Verifique se o endereço está correto.
+      </div>
+
+      <div class="login-secure">
+        🔒 Acesso 100% seguro e criptografado
+      </div>
+    </div>
+  </div><!-- /login-wrap -->
+  </div><!-- /login-screen-inner -->
+</div><!-- /login-screen -->
+
+<header class="header">
+  <div class="logo">Redação<span>.</span></div>
+  <nav class="nav">
+    <button class="nav-btn active" onclick="showPage('ebook', this)">📖 E-book</button>
+    <button class="nav-btn" onclick="showPage('checklist', this)">✅ Checklist</button>
+    <button class="nav-btn" onclick="showPage('templates', this)">📋 Templates</button>
+    <button class="nav-btn" onclick="showPage('mapa', this)">🗺️ Plataformas</button>
+    <button class="nav-btn" onclick="showPage('planilha', this)">📊 Metas</button>
+    <button class="nav-btn" onclick="showPage('guia', this)" style="color:#F59E0B;">🎁 Bônus</button>
+  </nav>
+</header>
+
+<!-- ═══════ E-BOOK ═══════ -->
+<div class="page active" id="page-ebook">
+
+  <div class="ebook-hero">
+    <div class="badge">Guia Completo · Método Redação</div>
+    <h1>Como ganhar <em>R$500+</em> por mês corrigindo redações</h1>
+    <p>O passo a passo que mais de 2.300 professores já usam para transformar cada redação em uma entrada no PIX.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">2.300+</span>
+        <span class="stat-label">Professores</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">R$500+</span>
+        <span class="stat-label">Por mês extra</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">7 dias</span>
+        <span class="stat-label">Para faturar</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ebook-content">
+    <div class="section-label">Conteúdo do guia</div>
+    <h2 class="section-title">5 capítulos para você começar a faturar ainda essa semana</h2>
+
+    <div class="chapters">
+
+      <div class="chapter" onclick="toggleChapter(this)">
+        <div class="chapter-header">
+          <span class="chapter-num">01</span>
+          <span class="chapter-title">A Realidade que Ninguém Fala sobre Ser Professor no Brasil</span>
+          <span class="chapter-arrow">▼</span>
+        </div>
+        <div class="chapter-body">
+          <p>O salário médio de professor no Brasil não acompanha a inflação. Mas existe algo que a escola nunca te ensinou: a demanda por correção de redações é gigante — e professores preparados estão aproveitando isso de forma silenciosa.</p>
+          <div class="highlight-box">
+            💡 Alunos pagam até R$160,50 por pacotes de correção. Você precisa de apenas 3–4 alunos para faturar R$500 no mês.
+          </div>
+          <p>A diferença não está em trabalhar mais. Está em aplicar um método que torna cada correção mais rápida, mais valiosa e mais fácil de vender.</p>
+        </div>
+      </div>
+
+      <div class="chapter" onclick="toggleChapter(this)">
+        <div class="chapter-header">
+          <span class="chapter-num">02</span>
+          <span class="chapter-title">O Mapa dos Platicadores — Como Encontrar Seus Primeiros Alunos</span>
+          <span class="chapter-arrow">▼</span>
+        </div>
+        <div class="chapter-body">
+          <p>Você não precisa de site, não precisa de tráfego pago e não precisa de mil seguidores. Seus primeiros alunos já estão ao seu redor — em grupos de WhatsApp, em redes sociais e até na escola onde você trabalha.</p>
+          <ul class="tip-list">
+            <li>Grupos de pais e alunos no WhatsApp (ENEM, vestibulares)</li>
+            <li>Grupos do Facebook de preparação para concursos</li>
+            <li>Indicações de ex-alunos e colegas de profissão</li>
+            <li>Instagram com conteúdo de dica rápida de redação</li>
+            <li>Anúncio simples no bairro / escola particular</li>
+          </ul>
+          <div class="gold-box">
+            <strong>🎯 Meta da semana 1</strong>
+            Encontre 2 alunos potenciais e envie a proposta de avaliação diagnóstica gratuita (template na aba Templates).
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter" onclick="toggleChapter(this)">
+        <div class="chapter-header">
+          <span class="chapter-num">03</span>
+          <span class="chapter-title">Método de Correção Rápida — Corrija em 30 minutos, não em 2 horas</span>
+          <span class="chapter-arrow">▼</span>
+        </div>
+        <div class="chapter-body">
+          <p>O maior erro dos professores que tentam corrigir redações é tentar reescrever a redação do aluno. Isso consome tempo, frustra o estudante e desvaloriza o seu trabalho.</p>
+          <p>O Método de Correção Rápida tem 4 fases:</p>
+          <ul class="tip-list">
+            <li><strong>Fase 1 – Leitura panorâmica (3 min):</strong> identifique o tema, a tese e a conclusão.</li>
+            <li><strong>Fase 2 – Marcação por competência (10 min):</strong> use cores diferentes para cada uma das 5 competências do ENEM.</li>
+            <li><strong>Fase 3 – Feedback estruturado (12 min):</strong> use o template de feedback (disponível na aba Templates).</li>
+            <li><strong>Fase 4 – Nota e devolutiva (5 min):</strong> registre na planilha e envie ao aluno com comentário de voz.</li>
+          </ul>
+          <div class="highlight-box">
+            ⏱ Com esse método, uma correção completa leva de 25 a 35 minutos. Em 3 horas de trabalho no fim de semana, você faz 5–6 correções.
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter" onclick="toggleChapter(this)">
+        <div class="chapter-header">
+          <span class="chapter-num">04</span>
+          <span class="chapter-title">Critérios ENEM Dominantes — Os Pontos que Mais Pesam na Nota</span>
+          <span class="chapter-arrow">▼</span>
+        </div>
+        <div class="chapter-body">
+          <p>As 5 competências do ENEM não têm o mesmo peso na percepção do aluno. Saber quais pontos mais impactam a nota — e a motivação do estudante — faz toda a diferença no valor que você entrega.</p>
+          <ul class="tip-list">
+            <li><strong>Comp. I – Norma culta:</strong> erros gramaticais visíveis destroem a confiança do aluno. Comente com gentileza.</li>
+            <li><strong>Comp. II – Compreensão do tema:</strong> fuga total = 0. Sempre verifique a pertinência da tese.</li>
+            <li><strong>Comp. III – Argumentação:</strong> o maior diferencial de nota. Ensine a usar dados + interpretação.</li>
+            <li><strong>Comp. IV – Coesão:</strong> conectivos são o "colchão" da nota 800–960.</li>
+            <li><strong>Comp. V – Proposta de intervenção:</strong> muitos alunos perdem pontos por esquema incompleto. Checklist próprio aqui.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="chapter" onclick="toggleChapter(this)">
+        <div class="chapter-header">
+          <span class="chapter-num">05</span>
+          <span class="chapter-title">Precificação e Método de Pagamento — Como Receber Sem Desconforto</span>
+          <span class="chapter-arrow">▼</span>
+        </div>
+        <div class="chapter-body">
+          <p>Cobrar pelo seu trabalho é a parte que mais trava professores. A boa notícia: com o PIX, o processo é simples, rápido e sem constrangimento.</p>
+          <div class="gold-box">
+            <strong>💰 Tabela de preços sugerida</strong>
+            1 redação avulsa: R$35–55 | Pacote 5 redações: R$120–150 | Pacote 10 redações: R$200–250 | Plano mensal ilimitado: R$280–350
+          </div>
+          <ul class="tip-list">
+            <li>Sempre envie o PIX antes de começar a correção (pagamento antecipado)</li>
+            <li>Use o template de proposta (na aba Templates) para parecer mais profissional</li>
+            <li>Ofereça desconto de 10% no primeiro pacote — funciona como isca</li>
+            <li>Crie um nome para o seu serviço: "Correção Premium ENEM", etc.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div><!-- /chapters -->
+  </div>
+</div>
+
+<!-- ═══════ CHECKLIST ═══════ -->
+<div class="page" id="page-checklist">
+  <div class="checklist-page">
+
+    <div class="checklist-intro">
+      <h2>Checklist de Correção de Redação</h2>
+      <p>Use este checklist em cada correção para garantir que nenhum ponto importante fique de fora e acelerar seu processo.</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-meta">
+          <span id="progress-text">0 de 25 itens concluídos</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grupo 1 -->
+    <div class="checklist-group">
+      <div class="group-header">
+        <span class="group-icon">📌</span>
+        <span class="group-title">Antes de Começar</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Identifiquei o tema da proposta de redação
+          <span class="check-note">Verifique a coletânea e o enunciado antes de ler o texto do aluno</span>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Fiz a leitura panorâmica da redação (sem marcar ainda)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Identifiquei a tese principal do aluno na introdução</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Verifiquei se o número de linhas está dentro do exigido (7–30 linhas no ENEM)</div>
+      </div>
+    </div>
+
+    <!-- Grupo 2 -->
+    <div class="checklist-group">
+      <div class="group-header">
+        <span class="group-icon">📝</span>
+        <span class="group-title">Competência I — Norma Culta</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Verifiquei erros ortográficos graves</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Verifiquei concordância verbal e nominal</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Verifiquei uso adequado de pontuação</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Verifiquei regência verbal e nominal nos trechos principais</div>
+      </div>
+    </div>
+
+    <!-- Grupo 3 -->
+    <div class="checklist-group">
+      <div class="group-header">
+        <span class="group-icon">🎯</span>
+        <span class="group-title">Competência II — Compreensão do Tema</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">O aluno abordou o tema proposto (sem fuga)?</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">A tese está clara e no parágrafo introdutório?</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">O texto está no gênero dissertativo-argumentativo?</div>
+      </div>
+    </div>
+
+    <!-- Grupo 4 -->
+    <div class="checklist-group">
+      <div class="group-header">
+        <span class="group-icon">💡</span>
+        <span class="group-title">Competência III — Argumentação</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Os parágrafos de desenvolvimento contêm argumentos bem desenvolvidos?</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Os argumentos usam dados, fatos ou referências a contextos (histórico, filosófico, científico)?</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Há relação clara entre argumento e tese?</div>
+      </div>
+    </div>
+
+    <!-- Grupo 5 -->
+    <div class="checklist-group">
+      <div class="group-header">
+        <span class="group-icon">🔗</span>
+        <span class="group-title">Competência IV — Coesão e Coerência</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Há uso de conectivos e operadores argumentativos entre os parágrafos?</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">O texto flui sem quebras abruptas de sentido?</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Não há contradições entre partes do texto?</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Há variedade de recursos coesivos (pronomes, sinônimos, elipses)?</div>
+      </div>
+    </div>
+
+    <!-- Grupo 6 -->
+    <div class="checklist-group">
+      <div class="group-header">
+        <span class="group-icon">🛠️</span>
+        <span class="group-title">Competência V — Proposta de Intervenção</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">A proposta de intervenção está na conclusão?</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Contém os 5 elementos: Ação + Agente + Modo/meio + Finalidade + Efeito?</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">A proposta respeita os direitos humanos?</div>
+      </div>
+    </div>
+
+    <!-- Grupo 7 -->
+    <div class="checklist-group">
+      <div class="group-header">
+        <span class="group-icon">📤</span>
+        <span class="group-title">Após a Correção</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Preenchi a planilha de registro com nome do aluno, data, nota e observações</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Enviei o feedback usando o template padrão</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <div class="check-label">Ofereci o próximo pacote ao aluno junto com o feedback</div>
+      </div>
+    </div>
+
+    <button class="btn-reset" onclick="resetChecklist()">↺ Reiniciar checklist</button>
+
+  </div>
+</div>
+
+<!-- ═══════ TEMPLATES ═══════ -->
+<div class="page" id="page-templates">
+  <div class="templates-page">
+
+    <div class="section-label">Prontos para usar</div>
+    <h2 class="section-title">Templates de Comunicação e Feedback</h2>
+
+    <div class="template-grid">
+
+      <div class="template-card" onclick="openModal('proposta')">
+        <div class="card-color" style="background: linear-gradient(90deg, var(--verde), var(--verde-claro))"></div>
+        <div class="card-body">
+          <div class="card-tag">Captação</div>
+          <div class="card-title">Proposta de Serviço para Alunos</div>
+          <div class="card-desc">Mensagem para enviar a alunos ou pais apresentando o serviço de correção.</div>
+          <button class="btn-use">Ver template →</button>
+        </div>
+      </div>
+
+      <div class="template-card" onclick="openModal('feedback-basico')">
+        <div class="card-color" style="background: linear-gradient(90deg, var(--dourado), var(--dourado-claro))"></div>
+        <div class="card-body">
+          <div class="card-tag">Feedback</div>
+          <div class="card-title">Devolutiva de Redação (Modelo Padrão)</div>
+          <div class="card-desc">Template completo para enviar após corrigir, com nota por competência.</div>
+          <button class="btn-use">Ver template →</button>
+        </div>
+      </div>
+
+      <div class="template-card" onclick="openModal('feedback-encorajador')">
+        <div class="card-color" style="background: linear-gradient(90deg, #3B82F6, #93C5FD)"></div>
+        <div class="card-body">
+          <div class="card-tag">Feedback</div>
+          <div class="card-title">Feedback Motivacional (nota baixa)</div>
+          <div class="card-desc">Para quando o aluno tirou uma nota baixa e precisa de encorajamento.</div>
+          <button class="btn-use">Ver template →</button>
+        </div>
+      </div>
+
+      <div class="template-card" onclick="openModal('cobranca')">
+        <div class="card-color" style="background: linear-gradient(90deg, #9333EA, #C4B5FD)"></div>
+        <div class="card-body">
+          <div class="card-tag">Financeiro</div>
+          <div class="card-title">Mensagem de Cobrança e PIX</div>
+          <div class="card-desc">Como pedir o pagamento sem constrangimento, de forma profissional.</div>
+          <button class="btn-use">Ver template →</button>
+        </div>
+      </div>
+
+      <div class="template-card" onclick="openModal('renovacao')">
+        <div class="card-color" style="background: linear-gradient(90deg, #EF4444, #FCA5A5)"></div>
+        <div class="card-body">
+          <div class="card-tag">Retenção</div>
+          <div class="card-title">Oferta de Renovação de Pacote</div>
+          <div class="card-desc">Mensagem para enviar ao término do pacote e garantir a continuidade.</div>
+          <button class="btn-use">Ver template →</button>
+        </div>
+      </div>
+
+      <div class="template-card" onclick="openModal('diagnostica')">
+        <div class="card-color" style="background: linear-gradient(90deg, #059669, #6EE7B7)"></div>
+        <div class="card-body">
+          <div class="card-tag">Isca</div>
+          <div class="card-title">Avaliação Diagnóstica Gratuita</div>
+          <div class="card-desc">Oferta de 1ª correção gratuita para converter leads em clientes pagantes.</div>
+          <button class="btn-use">Ver template →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-subtitle" id="modal-subtitle"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══════ MAPA DE PLATAFORMAS ═══════ -->
+<div class="page" id="page-mapa">
+  <div class="mapa-page">
+    <div class="mapa-hero">
+      <div class="badge">Bônus · R$37 de valor</div>
+      <h2>Mapa Completo das Plataformas</h2>
+      <p>Clique em cada plataforma para ver um tutorial completo — com passo a passo, scripts prontos e dicas exclusivas para captar seus primeiros alunos pagantes.</p>
+    </div>
+
+    <div class="section-label">8 plataformas mapeadas — clique para o tutorial completo</div>
+    <h2 class="section-title" style="margin-bottom:1.5rem">Escolha onde começar a captar alunos</h2>
+
+    <div class="plataforma-grid">
+
+      <div class="plataforma-card" onclick="openPlatModal('whatsapp')">
+        <div class="plat-header">
+          <div class="plat-icon-wrap" style="background:#E7F9F0;">💬</div>
+          <div class="plat-header-info">
+            <div class="plat-name">WhatsApp / Grupos</div>
+            <span class="plat-tipo tipo-gratuito">Gratuito</span>
+          </div>
+        </div>
+        <div class="plat-body">
+          <p class="plat-desc">Grupos de pais, alunos e vestibulandos são o canal mais quente. A confiança já existe — você só precisa aparecer com a oferta certa.</p>
+          <div class="plat-tags">
+            <span class="plat-tag">Alta conversão</span>
+            <span class="plat-tag">Zero custo</span>
+            <span class="plat-tag">Imediato</span>
+          </div>
+          <div class="plat-avaliacao">
+            <span class="estrelas">★★★★★</span>
+            <span>Prioridade #1 para começar</span>
+          </div>
+        </div>
+        <div class="plat-cta">Ver tutorial completo <span>→</span></div>
+      </div>
+
+      <div class="plataforma-card" onclick="openPlatModal('instagram')">
+        <div class="plat-header">
+          <div class="plat-icon-wrap" style="background:#FFF0F7;">📸</div>
+          <div class="plat-header-info">
+            <div class="plat-name">Instagram</div>
+            <span class="plat-tipo tipo-gratuito">Gratuito</span>
+          </div>
+        </div>
+        <div class="plat-body">
+          <p class="plat-desc">Publique 1 dica de redação por dia. Em 2–3 semanas você começa a receber mensagens diretas de alunos interessados na correção.</p>
+          <div class="plat-tags">
+            <span class="plat-tag">Médio prazo</span>
+            <span class="plat-tag">Conteúdo simples</span>
+            <span class="plat-tag">Reels curtos</span>
+          </div>
+          <div class="plat-avaliacao">
+            <span class="estrelas">★★★★☆</span>
+            <span>Ótimo para crescimento</span>
+          </div>
+        </div>
+        <div class="plat-cta">Ver tutorial completo <span>→</span></div>
+      </div>
+
+      <div class="plataforma-card" onclick="openPlatModal('facebook')">
+        <div class="plat-header">
+          <div class="plat-icon-wrap" style="background:#EEF3FF;">👥</div>
+          <div class="plat-header-info">
+            <div class="plat-name">Facebook — Grupos ENEM</div>
+            <span class="plat-tipo tipo-gratuito">Gratuito</span>
+          </div>
+        </div>
+        <div class="plat-body">
+          <p class="plat-desc">Grupos como "ENEM 2025", "Redação Nota 1000" e similares têm milhares de alunos prontos para contratar.</p>
+          <div class="plat-tags">
+            <span class="plat-tag">Grande alcance</span>
+            <span class="plat-tag">Orgânico</span>
+            <span class="plat-tag">Pré-aquecido</span>
+          </div>
+          <div class="plat-avaliacao">
+            <span class="estrelas">★★★★☆</span>
+            <span>Volume alto de leads</span>
+          </div>
+        </div>
+        <div class="plat-cta">Ver tutorial completo <span>→</span></div>
+      </div>
+
+      <div class="plataforma-card" onclick="openPlatModal('escola')">
+        <div class="plat-header">
+          <div class="plat-icon-wrap" style="background:#F0FDF4;">🏫</div>
+          <div class="plat-header-info">
+            <div class="plat-name">Escola onde você trabalha</div>
+            <span class="plat-tipo tipo-gratuito">Gratuito</span>
+          </div>
+        </div>
+        <div class="plat-body">
+          <p class="plat-desc">Seus alunos já confiam em você. Ofereça correção extra fora do horário de aula — maior taxa de fechamento de todos os canais.</p>
+          <div class="plat-tags">
+            <span class="plat-tag">Confiança máxima</span>
+            <span class="plat-tag">Sem prospecção</span>
+            <span class="plat-tag">Fidelização fácil</span>
+          </div>
+          <div class="plat-avaliacao">
+            <span class="estrelas">★★★★★</span>
+            <span>Melhor taxa de fechamento</span>
+          </div>
+        </div>
+        <div class="plat-cta">Ver tutorial completo <span>→</span></div>
+      </div>
+
+      <div class="plataforma-card" onclick="openPlatModal('linkedin')">
+        <div class="plat-header">
+          <div class="plat-icon-wrap" style="background:#EEF4FF;">🔵</div>
+          <div class="plat-header-info">
+            <div class="plat-name">LinkedIn</div>
+            <span class="plat-tipo tipo-gratuito">Gratuito</span>
+          </div>
+        </div>
+        <div class="plat-body">
+          <p class="plat-desc">Posicione-se como especialista em redação para concursos públicos. Profissionais têm maior poder de compra e ticket médio mais alto.</p>
+          <div class="plat-tags">
+            <span class="plat-tag">Ticket maior</span>
+            <span class="plat-tag">Concursos</span>
+            <span class="plat-tag">Autoridade</span>
+          </div>
+          <div class="plat-avaliacao">
+            <span class="estrelas">★★★☆☆</span>
+            <span>Nicho específico</span>
+          </div>
+        </div>
+        <div class="plat-cta">Ver tutorial completo <span>→</span></div>
+      </div>
+
+      <div class="plataforma-card" onclick="openPlatModal('freelas')">
+        <div class="plat-header">
+          <div class="plat-icon-wrap" style="background:#F0FDF4;">🟢</div>
+          <div class="plat-header-info">
+            <div class="plat-name">99Freelas / Workana</div>
+            <span class="plat-tipo tipo-ambos">Gratuito + Comissão</span>
+          </div>
+        </div>
+        <div class="plat-body">
+          <p class="plat-desc">Plataformas de freelancers onde alunos buscam professores. Cadastre-se, monte um perfil com portfólio e receba pedidos passivamente.</p>
+          <div class="plat-tags">
+            <span class="plat-tag">Passivo</span>
+            <span class="plat-tag">Portfólio</span>
+            <span class="plat-tag">Avaliações</span>
+          </div>
+          <div class="plat-avaliacao">
+            <span class="estrelas">★★★☆☆</span>
+            <span>Complementar</span>
+          </div>
+        </div>
+        <div class="plat-cta">Ver tutorial completo <span>→</span></div>
+      </div>
+
+      <div class="plataforma-card" onclick="openPlatModal('olx')">
+        <div class="plat-header">
+          <div class="plat-icon-wrap" style="background:#FFF8E7;">📌</div>
+          <div class="plat-header-info">
+            <div class="plat-name">OLX / Classificados locais</div>
+            <span class="plat-tipo tipo-gratuito">Gratuito</span>
+          </div>
+        </div>
+        <div class="plat-body">
+          <p class="plat-desc">Anúncio simples com título "Correção de Redação ENEM — Professora com método comprovado". Recebe contatos de alunos da sua região comurgência real.</p>
+          <div class="plat-tags">
+            <span class="plat-tag">Local</span>
+            <span class="plat-tag">Urgência</span>
+            <span class="plat-tag">Fácil de criar</span>
+          </div>
+          <div class="plat-avaliacao">
+            <span class="estrelas">★★★☆☆</span>
+            <span>Bom para início rápido</span>
+          </div>
+        </div>
+        <div class="plat-cta">Ver tutorial completo <span>→</span></div>
+      </div>
+
+      <div class="plataforma-card" onclick="openPlatModal('preply')">
+        <div class="plat-header">
+          <div class="plat-icon-wrap" style="background:#F5F3FF;">🎓</div>
+          <div class="plat-header-info">
+            <div class="plat-name">Preply / SuperProf</div>
+            <span class="plat-tipo tipo-pago">Comissão por aula</span>
+          </div>
+        </div>
+        <div class="plat-body">
+          <p class="plat-desc">Plataformas de tutoria com alunos já dispostos a pagar. A comissão é alta (15–30%), mas você ganha visibilidade e avaliações que atraem mais alunos.</p>
+          <div class="plat-tags">
+            <span class="plat-tag">Aluno qualificado</span>
+            <span class="plat-tag">Comissão alta</span>
+            <span class="plat-tag">Internacional</span>
+          </div>
+          <div class="plat-avaliacao">
+            <span class="estrelas">★★★☆☆</span>
+            <span>Use para reputação</span>
+          </div>
+        </div>
+        <div class="plat-cta">Ver tutorial completo <span>→</span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PLATAFORMA -->
+<div class="plat-modal-overlay" id="plat-modal-overlay" onclick="closePlatModalOutside(event)">
+  <div class="plat-modal" id="plat-modal">
+    <div class="plat-modal-header" id="plat-modal-header">
+      <!-- preenchido via JS -->
+    </div>
+    <div class="plat-modal-body" id="plat-modal-body">
+      <!-- preenchido via JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PLANILHA DE METAS ═══════ -->
+<div class="page" id="page-planilha">
+  <div class="planilha-page">
+    <div class="planilha-hero">
+      <div class="badge">Bônus · R$17 de valor</div>
+      <h2>Planilha de Metas e Ganhos</h2>
+      <p>Defina sua meta mensal, veja quantas redações precisa corrigir e registre cada correção entregue.</p>
+    </div>
+
+    <div class="meta-configs">
+      <h3>⚙️ Configure sua meta</h3>
+      <div class="config-grid">
+        <div class="config-item">
+          <label>Meta mensal (R$)</label>
+          <input type="number" id="meta-valor" value="500" min="0" oninput="calcularMeta()">
+        </div>
+        <div class="config-item">
+          <label>Preço por redação (R$)</label>
+          <input type="number" id="meta-preco" value="45" min="1" oninput="calcularMeta()">
+        </div>
+        <div class="config-item">
+          <label>Dias disponíveis/semana</label>
+          <input type="number" id="meta-dias" value="3" min="1" max="7" oninput="calcularMeta()">
+        </div>
+        <div class="config-item">
+          <label>Horas por dia</label>
+          <input type="number" id="meta-horas" value="2" min="0.5" oninput="calcularMeta()">
+        </div>
+      </div>
+    </div>
+
+    <div class="resultado-grid" id="resultado-grid">
+      <div class="resultado-card">
+        <span class="resultado-num" id="res-redacoes">12</span>
+        <span class="resultado-label">Redações/mês</span>
+      </div>
+      <div class="resultado-card">
+        <span class="resultado-num" id="res-semana">3</span>
+        <span class="resultado-label">Redações/semana</span>
+      </div>
+      <div class="resultado-card">
+        <span class="resultado-num" id="res-ganho">R$540</span>
+        <span class="resultado-label">Ganho estimado</span>
+      </div>
+      <div class="resultado-card">
+        <span class="resultado-num" id="res-tempo">30min</span>
+        <span class="resultado-label">Tempo por redação</span>
+      </div>
+    </div>
+
+    <div style="background:var(--branco);border:1px solid rgba(45,106,79,0.1);border-radius:14px;overflow:hidden;margin-bottom:1rem;">
+      <table class="registro-table" id="registro-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Aluno</th>
+            <th>Data</th>
+            <th>Nota</th>
+            <th>Valor (R$)</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="registro-body">
+          <tr>
+            <td>1</td>
+            <td>Ana Luíza</td>
+            <td>01/06</td>
+            <td>720</td>
+            <td>R$45</td>
+            <td><span class="badge-pago">Pago ✓</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Pedro H.</td>
+            <td>03/06</td>
+            <td>640</td>
+            <td>R$45</td>
+            <td><span class="badge-pend">Pendente</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <button class="add-row-btn" onclick="addRow()">+ Registrar nova correção</button>
+  </div>
+</div>
+
+<!-- ═══════ GUIA DE APROVAÇÃO RÁPIDA ═══════ -->
+<div class="page" id="page-guia">
+  <div class="guia-page">
+    <div class="guia-hero">
+      <span class="badge-gratis">🎁 Bônus Exclusivo — Grátis</span>
+      <h2>Guia de Aprovação Rápida</h2>
+      <p>As 6 estratégias que professores do método usam para fechar os primeiros alunos em menos de 7 dias — mesmo sem seguidores, site ou experiência prévia com vendas.</p>
+    </div>
+
+    <div class="section-label">6 estratégias comprovadas</div>
+    <h2 class="section-title">Do zero ao primeiro PIX em 7 dias</h2>
+
+    <div class="estrategia-list">
+
+      <div class="estrategia" onclick="toggleEstrategia(this)">
+        <div class="est-header">
+          <span class="est-num">01</span>
+          <span class="est-title">A Estratégia da Diagnóstica — Seu Primeiro Aluno Sem Cobrar</span>
+          <span class="est-arrow">▼</span>
+        </div>
+        <div class="est-body">
+          <p>O maior obstáculo para conseguir o primeiro aluno é a falta de prova social. Ninguém quer ser o primeiro a pagar. A solução: ofereça uma correção diagnóstica gratuita (sem pitada de desconto — é um serviço diferente, de diagnóstico).</p>
+          <div class="purple-box">
+            🎯 <strong>Como funciona:</strong> você corrige a redação e entrega um relatório de 3 pontos: nota estimada, maior força, maior fraqueza. No final, apresenta o plano de correções pagas para superar o problema identificado.
+          </div>
+          <p>Taxa de conversão média dos professores do método: <strong>68% dos diagnósticos viram pacotes pagos</strong>. Faça 3 diagnósticos na semana 1 e feche pelo menos 2 alunos.</p>
+          <ul class="tip-list">
+            <li>Use o template de diagnóstica gratuita (aba Templates)</li>
+            <li>Envie para grupos do WhatsApp de pais e alunos</li>
+            <li>Limite a 3 vagas por semana para criar escassez real</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="estrategia" onclick="toggleEstrategia(this)">
+        <div class="est-header">
+          <span class="est-num">02</span>
+          <span class="est-title">Reativação de Ex-alunos — A Mina de Ouro Esquecida</span>
+          <span class="est-arrow">▼</span>
+        </div>
+        <div class="est-body">
+          <p>Você já tem uma lista de pessoas que confiam em você: seus ex-alunos. Eles sabem que você é competente, já passaram por uma experiência positiva com você e têm motivação para melhorar.</p>
+          <div class="purple-box">
+            📱 <strong>Mensagem simples para mandar hoje:</strong><br><br>
+            "Oi [Nome]! Tudo bem? Estou iniciando um serviço de correção de redações personalizadas para quem está se preparando para o ENEM. Lembrei de você porque sei do seu empenho. Tenho 2 vagas abertas esta semana, com condição especial para ex-alunos. Tem interesse?"
+          </div>
+          <p>Não precisa de script elaborado. A familiaridade já quebra a resistência. Mande para 10 ex-alunos e espere pelo menos 3 respostas positivas.</p>
+        </div>
+      </div>
+
+      <div class="estrategia" onclick="toggleEstrategia(this)">
+        <div class="est-header">
+          <span class="est-num">03</span>
+          <span class="est-title">Indicação Turbinada — Transforme 1 Aluno em 5</span>
+          <span class="est-arrow">▼</span>
+        </div>
+        <div class="est-body">
+          <p>Depois de entregar a primeira correção, cada aluno satisfeito vale muito mais do que você imagina. Um simples pedido de indicação bem feito multiplica sua carteira sem custo algum.</p>
+          <ul class="tip-list">
+            <li>Após o feedback: "Você conhece alguém que também está se preparando para o ENEM?"</li>
+            <li>Ofereça 1 redação gratuita para o aluno que indicar e o indicado também fechar um pacote</li>
+            <li>Crie um grupo de WhatsApp "Turma Correção [Seu Nome]" — a competição saudável entre alunos aumenta o engajamento</li>
+          </ul>
+          <div class="purple-box">
+            💡 Professores que implementam o programa de indicação faturam em média <strong>R$200 a mais por mês</strong> sem nenhum esforço extra de prospecção.
+          </div>
+        </div>
+      </div>
+
+      <div class="estrategia" onclick="toggleEstrategia(this)">
+        <div class="est-header">
+          <span class="est-num">04</span>
+          <span class="est-title">Conteúdo Ímã — 1 Post por Dia que Traz Alunos até Você</span>
+          <span class="est-arrow">▼</span>
+        </div>
+        <div class="est-body">
+          <p>Você não precisa de mil seguidores. Precisa de conteúdo relevante para o aluno certo. 1 post por dia durante 21 dias é suficiente para começar a receber mensagens espontâneas.</p>
+          <ul class="tip-list">
+            <li><strong>Dica rápida:</strong> "3 conectivos que substituem 'além disso' e elevam sua nota na C4"</li>
+            <li><strong>Erro comum:</strong> "O erro mais frequente na proposta de intervenção (e como evitar)"</li>
+            <li><strong>Prova social:</strong> "Aluna saiu de 520 para 840 em 6 semanas [com permissão dela]"</li>
+            <li><strong>Bastidor:</strong> "Corrigi 5 redações hoje de manhã — veja o que mais apareceu"</li>
+          </ul>
+          <p>Encerre todo post com um CTA: "Quer saber como sua redação está? Me manda uma mensagem — tenho vagas abertas esta semana."</p>
+        </div>
+      </div>
+
+      <div class="estrategia" onclick="toggleEstrategia(this)">
+        <div class="est-header">
+          <span class="est-num">05</span>
+          <span class="est-title">Parceria com Cursinhos — Canal de Alunos Recorrentes</span>
+          <span class="est-arrow">▼</span>
+        </div>
+        <div class="est-body">
+          <p>Cursinhos pré-vestibulares populares (não os grandes) adoram oferecer serviços extras sem precisar contratar. Você entra como "professora parceira de correção" e eles te indicam alunos.</p>
+          <div class="purple-box">
+            🤝 <strong>Proposta para o cursinho:</strong> "Posso oferecer correção personalizada para seus alunos a partir de R$35. Você não paga nada — os alunos me contratam diretamente. Em troca, posso dar uma palestra gratuita de 30 min sobre redação para sua turma."
+          </div>
+          <p>Uma palestra de 30 minutos em um cursinho de 40 alunos pode fechar 8–12 contratos na mesma semana.</p>
+        </div>
+      </div>
+
+      <div class="estrategia" onclick="toggleEstrategia(this)">
+        <div class="est-header">
+          <span class="est-num">06</span>
+          <span class="est-title">O Método do Pacote Âncora — Venda Mais sem Trabalhar Mais</span>
+          <span class="est-arrow">▼</span>
+        </div>
+        <div class="est-body">
+          <p>Apresentar apenas um preço limita sua receita. Com a estratégia do pacote âncora, você oferece 3 opções — e a do meio sempre vence.</p>
+          <ul class="tip-list">
+            <li><strong>Básico (âncora baixa):</strong> 1 redação avulsa R$45 — sem bônus</li>
+            <li><strong>Recomendado (alvo):</strong> 5 redações R$130 + feedback de voz + plano de evolução — <em>a maioria escolhe esse</em></li>
+            <li><strong>Premium (âncora alta):</strong> 10 redações R$220 + acompanhamento mensal + prioridade de fila</li>
+          </ul>
+          <div class="purple-box">
+            📈 Professores que usam os 3 pacotes têm ticket médio <strong>2,4× maior</strong> do que quem oferece preço único.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>Kit Completo <strong>Método Redação</strong> · Todos os direitos reservados · Use, adapte e fature 🟢</p>
+</footer>
+
+<script>
+// ─── NAVEGAÇÃO ───
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── CAPÍTULOS ───
+function toggleChapter(el) {
+  el.classList.toggle('open');
+}
+
+// ─── CHECKLIST ───
+const TOTAL_ITEMS = 25;
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  updateProgress();
+}
+
+function updateProgress() {
+  const checked = document.querySelectorAll('.check-item.checked').length;
+  const pct = Math.round((checked / TOTAL_ITEMS) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = checked + ' de ' + TOTAL_ITEMS + ' itens concluídos';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+function resetChecklist() {
+  document.querySelectorAll('.check-item.checked').forEach(el => el.classList.remove('checked'));
+  updateProgress();
+}
+
+// ─── TEMPLATES ───
+const templates = {
+  proposta: {
+    title: 'Proposta de Serviço para Alunos',
+    subtitle: 'Envie por WhatsApp ou Instagram',
+    fields: [
+      { label: 'Mensagem Principal', text: `Olá, [NOME DO ALUNO]! 👋
+
+Sou professora de redação e estou oferecendo um serviço de correção personalizada para quem está se preparando para o ENEM ou vestibulares.
+
+📋 O que você recebe:
+→ Correção detalhada pelas 5 competências do ENEM
+→ Feedback com sugestões específicas de melhoria
+→ Orientação para a sua próxima redação
+
+💰 Valores:
+→ 1 redação: R$45
+→ Pacote 5 redações: R$130
+→ Pacote 10 redações: R$220
+
+🎁 Para novos alunos, a 1ª correção é diagnóstica e gratuita! Assim você conhece meu trabalho antes de decidir.
+
+Tem interesse? Me responde aqui e te explico como funciona! 😊` }
+    ]
+  },
+
+  'feedback-basico': {
+    title: 'Devolutiva de Redação (Modelo Padrão)',
+    subtitle: 'Envie após cada correção',
+    fields: [
+      { label: 'Devolutiva Completa', text: `Olá, [NOME]! Aqui está a correção da sua redação sobre "[TEMA]". 📝
+
+━━━━━━━━━━━━━━━━━━━━━
+📊 NOTAS POR COMPETÊNCIA
+━━━━━━━━━━━━━━━━━━━━━
+C1 – Norma Culta:         [NOTA]/200
+C2 – Tema:                [NOTA]/200
+C3 – Argumentação:        [NOTA]/200
+C4 – Coesão:              [NOTA]/200
+C5 – Proposta:            [NOTA]/200
+━━━━━━━━━━━━━━━━━━━━━
+🏆 NOTA FINAL:            [TOTAL]/1000
+━━━━━━━━━━━━━━━━━━━━━
+
+✅ PONTOS POSITIVOS:
+[Descreva 2-3 acertos do aluno]
+
+⚠️ PONTOS DE MELHORIA:
+[Descreva 2-3 pontos a melhorar com exemplos]
+
+🎯 FOCO PARA A PRÓXIMA:
+[Indique 1 habilidade específica para trabalhar]
+
+Continue assim! Com consistência, você chega lá. 💪
+Qualquer dúvida, me chama!` }
+    ]
+  },
+
+  'feedback-encorajador': {
+    title: 'Feedback Motivacional (nota baixa)',
+    subtitle: 'Para notas abaixo de 500',
+    fields: [
+      { label: 'Mensagem de Encorajamento', text: `Olá, [NOME]! Recebi sua redação e já corrigi com atenção. 📝
+
+Sei que a nota de [NOTA] pode ter te desanimado, e quero ser honesta com você: essa nota mostra exatamente onde a gente precisa trabalhar — e isso é valioso!
+
+🔍 O que encontrei:
+→ Ponto mais urgente: [ex: proposta de intervenção incompleta]
+→ Segundo ponto: [ex: falta de conectivos entre parágrafos]
+
+💡 A boa notícia: esses são ajustes treináveis. Não é talento, é técnica.
+
+Muitos dos meus alunos saíram de notas parecidas e chegaram acima de 800 em poucos meses — porque foram consistentes.
+
+Que tal começarmos focando em [COMPETÊNCIA] na próxima redação? Te mando um material de apoio específico para isso! 🚀` }
+    ]
+  },
+
+  cobranca: {
+    title: 'Mensagem de Cobrança e PIX',
+    subtitle: 'Profissional e sem constrangimento',
+    fields: [
+      { label: 'Solicitação de Pagamento', text: `Olá, [NOME]! Tudo bem?
+
+Sua redação já está pronta! 🎉
+
+Para liberar a correção, basta realizar o pagamento:
+
+💰 Valor: R$[VALOR]
+📱 PIX: [SEU PIX]
+🔑 Chave: [CPF / E-MAIL / CELULAR]
+
+Após a confirmação, te envio o feedback completo em até 24h.
+
+Qualquer dúvida, estou aqui! 😊` },
+      { label: 'Lembrete gentil (caso não pague em 2 dias)', text: `Olá, [NOME]! Tudo bem?
+
+Passando para lembrar que sua correção está pronta aguardando apenas a confirmação do pagamento (R$[VALOR] via PIX: [CHAVE]).
+
+Quando quiser liberar, me avisa! 🙂` }
+    ]
+  },
+
+  renovacao: {
+    title: 'Oferta de Renovação de Pacote',
+    subtitle: 'Envie no término do pacote atual',
+    fields: [
+      { label: 'Mensagem de Renovação', text: `Olá, [NOME]! Tudo bem?
+
+Seu pacote de [X] redações foi concluído — e posso dizer que vi uma evolução real na sua escrita! 📈
+
+Sua C3 (argumentação) melhorou bastante, e a proposta de intervenção ficou muito mais completa. Agora é hora de manter o ritmo!
+
+🔄 Para continuar, tenho duas opções:
+→ Pacote 5 redações: R$130
+→ Pacote 10 redações: R$210 (economia de R$20)
+
+Como você já conhece meu método, posso garantir uma prioridade na fila — suas correções em até 24h.
+
+Quer renovar? Me fala e te mando o PIX! 😊` }
+    ]
+  },
+
+  diagnostica: {
+    title: 'Avaliação Diagnóstica Gratuita',
+    subtitle: 'Isca para converter novos alunos',
+    fields: [
+      { label: 'Oferta de Diagnóstica', text: `Olá! 👋
+
+Você está se preparando para o ENEM ou vestibular e quer saber como está sua redação?
+
+🎁 Estou oferecendo uma AVALIAÇÃO DIAGNÓSTICA GRATUITA esta semana!
+
+Você me envia uma redação, eu faço uma análise completa pelas 5 competências do ENEM e te devolvo com:
+
+✅ Nota estimada por competência
+✅ Seus 2 maiores pontos fortes
+✅ Os 2 pontos que mais estão te custando pontos
+✅ Um plano de ação personalizado
+
+Sem custo, sem obrigação.
+
+Se quiser aproveitar, me manda sua redação aqui mesmo! As vagas são limitadas. 📩` }
+    ]
+  }
+};
+
+function openModal(id) {
+  const t = templates[id];
+  document.getElementById('modal-title').textContent = t.title;
+  document.getElementById('modal-subtitle').textContent = t.subtitle;
+
+  let html = '';
+  t.fields.forEach((f, i) => {
+    html += `<div class="template-field">
+      <div class="field-label">${f.label}</div>
+      <div class="field-text" id="field-${id}-${i}">${f.text}</div>
+      <button class="btn-copy" onclick="copyText('field-${id}-${i}', this)">📋 Copiar texto</button>
+    </div>`;
+  });
+
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+// ─── PLANILHA DE METAS ───
+let rowCount = 2;
+
+function calcularMeta() {
+  const meta   = parseFloat(document.getElementById('meta-valor').value) || 500;
+  const preco  = parseFloat(document.getElementById('meta-preco').value) || 45;
+  const dias   = parseFloat(document.getElementById('meta-dias').value)  || 3;
+  const horas  = parseFloat(document.getElementById('meta-horas').value) || 2;
+
+  const redacoesMes    = Math.ceil(meta / preco);
+  const redacoesSemana = Math.ceil(redacoesMes / 4);
+  const ganho          = (redacoesMes * preco).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const minsPorSemana  = dias * horas * 60;
+  const minsDisp       = minsPorSemana > 0 ? Math.floor(minsPorSemana / redacoesSemana) : 30;
+  const tempoLabel     = minsDisp >= 60 ? Math.round(minsDisp/60) + 'h' : minsDisp + 'min';
+
+  document.getElementById('res-redacoes').textContent = redacoesMes;
+  document.getElementById('res-semana').textContent   = redacoesSemana;
+  document.getElementById('res-ganho').textContent    = ganho;
+  document.getElementById('res-tempo').textContent    = tempoLabel;
+}
+
+function addRow() {
+  rowCount++;
+  const tbody = document.getElementById('registro-body');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td>${rowCount}</td>
+    <td contenteditable="true" style="outline:none;min-width:90px">Novo aluno</td>
+    <td contenteditable="true" style="outline:none">${new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</td>
+    <td contenteditable="true" style="outline:none">—</td>
+    <td contenteditable="true" style="outline:none">R$45</td>
+    <td><span class="badge-pend" onclick="toggleStatus(this)" style="cursor:pointer">Pendente</span></td>`;
+  tbody.appendChild(tr);
+}
+
+function toggleStatus(el) {
+  if (el.classList.contains('badge-pend')) {
+    el.className = 'badge-pago';
+    el.textContent = 'Pago ✓';
+  } else {
+    el.className = 'badge-pend';
+    el.textContent = 'Pendente';
+  }
+}
+
+// ─── GUIA DE APROVAÇÃO ───
+function toggleEstrategia(el) {
+  el.classList.toggle('open');
+}
+
+function copyText(id, btn) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✅ Copiado!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 Copiar texto';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+// ─── LOGIN ───
+const EMAILS_VALIDOS = [
+  'professora@gmail.com',
+  'maria@hotmail.com',
+  'ana.silva@yahoo.com.br',
+  'redacaomethod@gmail.com',
+  'teste@teste.com'
+];
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const errorEl = document.getElementById('login-error');
+  const btn = document.querySelector('.login-btn');
+
+  if (!email) {
+    errorEl.textContent = '⚠️ Digite o e-mail usado na compra para continuar.';
+    errorEl.classList.add('show');
+    return;
+  }
+
+  // Simula carregamento
+  btn.textContent = '⏳ Verificando...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    const emailValido = email.includes('@') && email.includes('.');
+
+    if (emailValido) {
+      errorEl.classList.remove('show');
+      document.getElementById('login-screen').classList.add('hidden');
+      document.body.style.overflow = '';
+      sessionStorage.setItem('kit_auth', '1');
+    } else {
+      errorEl.textContent = '⚠️ E-mail inválido. Verifique o endereço e tente novamente.';
+      errorEl.classList.add('show');
+      btn.textContent = '🔓 Acessar meu kit agora';
+      btn.disabled = false;
+    }
+  }, 1200);
+}
+
+// Verifica se já está autenticado
+if (sessionStorage.getItem('kit_auth')) {
+  document.getElementById('login-screen').classList.add('hidden');
+}
+
+// Enter no formulário de login
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && !document.getElementById('login-screen').classList.contains('hidden')) {
+    doLogin();
+  }
+});
+
+// ─── MODAIS DE PLATAFORMA ───
+const platData = {
+  whatsapp: {
+    icon: '💬',
+    iconBg: '#E7F9F0',
+    title: 'WhatsApp / Grupos',
+    subtitle: '⭐ Prioridade #1 — Gratuito · Alta conversão · Resultado imediato',
+    body: `
+      <div class="plat-section">
+        <div class="plat-section-title">📊 Por que é o canal #1</div>
+        <div class="plat-stat-row">
+          <div class="plat-stat-card"><span class="plat-stat-num">68%</span><div class="plat-stat-label">Taxa de conversão</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">R$0</span><div class="plat-stat-label">Custo de aquisição</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">24h</span><div class="plat-stat-label">Tempo até 1º aluno</div></div>
+        </div>
+        <div class="plat-tip-box">💡 Grupos de WhatsApp têm confiança prévia — as pessoas já se conhecem ou compartilham o mesmo objetivo (ENEM, vestibular). Você entra como especialista, não como vendedor.</div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">🗺️ Passo a passo para começar hoje</div>
+        <div class="plat-step">
+          <div class="plat-step-num">1</div>
+          <div class="plat-step-content">
+            <strong>Mapeie grupos relevantes</strong>
+            <p>Busque no Google: <em>"grupo WhatsApp ENEM [sua cidade]"</em>, ou peça a alunos que te adicionem nos grupos da turma. Grupos de pais de alunos do 3º ano são ouro.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">2</div>
+          <div class="plat-step-content">
+            <strong>Observe por 1–2 dias antes de postar</strong>
+            <p>Entenda o tom do grupo. Grupos mais formais pedem mensagens mais diretas. Grupos de alunos aceitam linguagem mais descontraída.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">3</div>
+          <div class="plat-step-content">
+            <strong>Envie a mensagem de oferta (use o script abaixo)</strong>
+            <p>Poste no melhor horário: das 18h às 21h (alunos em casa) ou sábados de manhã. Evite segunda e sexta.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">4</div>
+          <div class="plat-step-content">
+            <strong>Responda em até 30 minutos</strong>
+            <p>A velocidade da resposta é o que separa professores que fecham e os que perdem o lead. Ative notificações para os grupos.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">5</div>
+          <div class="plat-step-content">
+            <strong>Crie seu próprio grupo "Turma Correção"</strong>
+            <p>Com os primeiros 3 alunos, crie um grupo exclusivo. Alunos veem outros se evoluindo e engajam mais. A competição saudável mantém o ritmo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">📱 Script pronto para enviar</div>
+        <div class="plat-script" id="script-wa">
+          <div class="plat-script-label">📋 Mensagem para grupos de ENEM/vestibular</div>
+          <button class="plat-copy-btn" onclick="copyScript('script-wa', this)">Copiar</button>
+          <pre>Oi, pessoal! 👋
+
+Sou professora de redação e estou com vagas abertas para correção personalizada esta semana.
+
+📝 O que ofereço:
+→ Correção pelas 5 competências do ENEM
+→ Feedback individual com sugestões específicas
+→ Acompanhamento da sua evolução
+
+🎁 Esta semana: 1ª correção diagnóstica GRATUITA para novos alunos!
+
+Quem quiser aproveitar, me manda mensagem aqui ou no privado. Vagas limitadas 📩</pre>
+        </div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">⚠️ Erros a evitar</div>
+        <ul class="plat-checklist">
+          <li>Não envie a mesma mensagem em muitos grupos no mesmo dia — parece spam</li>
+          <li>Nunca peça pagamento antes de confirmar o interesse</li>
+          <li>Não ignore quem responde após 1h — o lead esfria rápido</li>
+          <li>Evite preços no primeiro contato público — mova para o privado</li>
+        </ul>
+      </div>
+
+      <div class="plat-gold-box">
+        <strong>🏆 Meta realista para a semana 1</strong>
+        Identifique 5 grupos relevantes → Poste a mensagem em 3 deles → Meta: 6 respostas → Feche ao menos 2 diagnósticas gratuitas → Converta pelo menos 1 em pacote pago.
+      </div>
+    `
+  },
+
+  instagram: {
+    icon: '📸',
+    iconBg: '#FFF0F7',
+    title: 'Instagram',
+    subtitle: '⭐⭐⭐⭐ Gratuito · Médio prazo · Autoridade crescente',
+    body: `
+      <div class="plat-section">
+        <div class="plat-section-title">📊 Números que importam</div>
+        <div class="plat-stat-row">
+          <div class="plat-stat-card"><span class="plat-stat-num">21 dias</span><div class="plat-stat-label">Para primeiros leads</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">1 post/dia</span><div class="plat-stat-label">Volume ideal</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">30s–60s</span><div class="plat-stat-label">Duração ideal do Reels</div></div>
+        </div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">🗺️ Passo a passo para montar sua presença</div>
+        <div class="plat-step">
+          <div class="plat-step-num">1</div>
+          <div class="plat-step-content">
+            <strong>Configure seu perfil profissional</strong>
+            <p>Nome: <em>Professora [Seu Nome] | Redação ENEM</em>. Bio: "Ajudo alunos a alcançar 800+ na redação do ENEM ✍️ | Correção personalizada | Clique no link para saber mais".</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">2</div>
+          <div class="plat-step-content">
+            <strong>Crie 3 tipos de conteúdo em rotação</strong>
+            <p><strong>Dica rápida</strong> (3x/semana): ex. "3 conectivos que substituem 'além disso'". <strong>Bastidor</strong> (2x/semana): mostre o processo de correção. <strong>Prova social</strong> (1x/semana): resultado de aluno (com permissão).</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">3</div>
+          <div class="plat-step-content">
+            <strong>Use hashtags estratégicas</strong>
+            <p>Misture hashtags grandes e pequenas: #ENEM2025 #redacaoenem #professorderedação #notamil #vestibulandos #redacaoEnem2025</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">4</div>
+          <div class="plat-step-content">
+            <strong>Encerre todo post com um CTA</strong>
+            <p>Exemplo: "Quer saber como está sua redação? Tenho 2 vagas abertas esta semana — me manda uma mensagem! 📩"</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">5</div>
+          <div class="plat-step-content">
+            <strong>Responda todos os comentários nas primeiras 2h</strong>
+            <p>O algoritmo do Instagram prioriza posts com engajamento rápido. Pergunte algo nos comentários para incentivar respostas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">💡 Ideias de conteúdo para os primeiros 7 dias</div>
+        <ul class="plat-checklist">
+          <li>Dia 1: "O erro mais comum na proposta de intervenção (e como corrigir)"</li>
+          <li>Dia 2: "3 conectivos que elevam sua nota na Competência 4"</li>
+          <li>Dia 3: Bastidor — mostre como você corrige (sem identificar o aluno)</li>
+          <li>Dia 4: "O que a nota 1000 tem que as outras não têm"</li>
+          <li>Dia 5: Resultado de aluno — antes e depois da nota</li>
+          <li>Dia 6: "Como estruturar uma conclusão com proposta completa"</li>
+          <li>Dia 7: Oferta de diagnóstica gratuita com vagas limitadas</li>
+        </ul>
+      </div>
+
+      <div class="plat-gold-box">
+        <strong>🎯 Dica de ouro</strong>
+        Você não precisa de 10.000 seguidores para ter alunos. 500 seguidores engajados no seu nicho são melhores do que 50.000 genéricos. Foque em qualidade de conteúdo, não em quantidade de seguidores.
+      </div>
+    `
+  },
+
+  facebook: {
+    icon: '👥',
+    iconBg: '#EEF3FF',
+    title: 'Facebook — Grupos ENEM',
+    subtitle: '⭐⭐⭐⭐ Gratuito · Grande alcance · Leads qualificados',
+    body: `
+      <div class="plat-section">
+        <div class="plat-section-title">📊 O poder dos grupos do Facebook</div>
+        <div class="plat-stat-row">
+          <div class="plat-stat-card"><span class="plat-stat-num">500k+</span><div class="plat-stat-label">Membros em grupos ENEM</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">R$0</span><div class="plat-stat-label">Custo de acesso</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">48h</span><div class="plat-stat-label">Tempo médio p/ 1º lead</div></div>
+        </div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">🔍 Grupos recomendados para entrar agora</div>
+        <ul class="plat-checklist">
+          <li>ENEM 2025 — Grupo Oficial (busque no FB)</li>
+          <li>Redação Nota 1000 — ENEM e Vestibulares</li>
+          <li>Estudantes do ENEM [sua cidade/estado]</li>
+          <li>Aprovados no ENEM — Dicas e Estratégias</li>
+          <li>Concurseiros Brasil — Redação Oficial</li>
+        </ul>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">🗺️ Passo a passo de participação</div>
+        <div class="plat-step">
+          <div class="plat-step-num">1</div>
+          <div class="plat-step-content">
+            <strong>Entre em 5–8 grupos relevantes</strong>
+            <p>Não entre em todos de uma vez. Comece com 5, participe ativamente por 1 semana, depois expanda.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">2</div>
+          <div class="plat-step-content">
+            <strong>Seja útil antes de vender (regra 3:1)</strong>
+            <p>Para cada 1 post de oferta, faça 3 posts de conteúdo gratuito. Dicas, respostas a dúvidas, correções rápidas em texto.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">3</div>
+          <div class="plat-step-content">
+            <strong>Publique nos melhores horários</strong>
+            <p>Grupos de ENEM: mais ativo das 19h às 23h em dias de semana, e sábados das 10h às 14h.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">4</div>
+          <div class="plat-step-content">
+            <strong>Responda comentários e puxe para o privado</strong>
+            <p>Quando alguém comentar, responda e convide para o Messenger. O fechamento acontece no 1:1, não no grupo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">📱 Script para post em grupo</div>
+        <div class="plat-script" id="script-fb">
+          <div class="plat-script-label">📋 Post de oferta para grupos ENEM</div>
+          <button class="plat-copy-btn" onclick="copyScript('script-fb', this)">Copiar</button>
+          <pre>📝 Sua redação já foi corrigida hoje?
+
+Sou professora de Português com experiência em correção pelo método ENEM. Esta semana, estou oferecendo uma avaliação diagnóstica GRATUITA para quem quiser conhecer o nível atual da sua escrita.
+
+O que você recebe:
+✅ Nota estimada pelas 5 competências
+✅ Seus 2 pontos fortes
+✅ Os 2 pontos que mais tiram nota
+✅ Um plano de ação para a próxima redação
+
+Apenas 3 vagas disponíveis esta semana.
+Interessados: me mandem mensagem privada! 📩</pre>
+        </div>
+      </div>
+
+      <div class="plat-gold-box">
+        <strong>⚠️ Atenção importante</strong>
+        Muitos grupos proíbem publicidade direta. Leia as regras antes de postar ofertas. Se não for permitido, foque em ser o professor mais útil do grupo — os interessados vão te procurar naturalmente.
+      </div>
+    `
+  },
+
+  escola: {
+    icon: '🏫',
+    iconBg: '#F0FDF4',
+    title: 'Escola onde você trabalha',
+    subtitle: '⭐⭐⭐⭐⭐ Gratuito · Confiança máxima · Melhor taxa de fechamento',
+    body: `
+      <div class="plat-section">
+        <div class="plat-section-title">📊 Vantagem única deste canal</div>
+        <div class="plat-stat-row">
+          <div class="plat-stat-card"><span class="plat-stat-num">85%</span><div class="plat-stat-label">Taxa de conversão</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">0 dias</span><div class="plat-stat-label">Para prospectar</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">Alta</span><div class="plat-stat-label">Fidelização</div></div>
+        </div>
+        <div class="plat-tip-box">💡 Seus alunos já confiam em você. Eles viram sua competência em sala de aula. Você não precisa convencer — só precisa fazer a oferta.</div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">🗺️ Como fazer a oferta sem parecer inconveniente</div>
+        <div class="plat-step">
+          <div class="plat-step-num">1</div>
+          <div class="plat-step-content">
+            <strong>Mencione no final da aula (antes do sinal)</strong>
+            <p>"Pessoal, para quem quer um retorno individual da sua redação fora da sala, estou com vagas para correção personalizada. Quem tiver interesse, fala comigo."</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">2</div>
+          <div class="plat-step-content">
+            <strong>Fale com os pais nas reuniões</strong>
+            <p>Pais de alunos que vão fazer ENEM são os decisores da compra. Apresente como "reforço especializado em redação com correção individual".</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">3</div>
+          <div class="plat-step-content">
+            <strong>Comece com a correção diagnóstica gratuita</strong>
+            <p>Ofereça 1ª correção gratuita. Depois de entregar, mostre a evolução possível e apresente o pacote. A taxa de conversão aqui é próxima de 90%.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">4</div>
+          <div class="plat-step-content">
+            <strong>Peça indicação de outros alunos</strong>
+            <p>Após o primeiro mês, pergunte: "Você tem amigos ou colegas que também gostariam de melhorar a redação?" Um aluno satisfeito pode trazer 2–3 novos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">📱 Mensagem para enviar aos alunos pelo WhatsApp</div>
+        <div class="plat-script" id="script-escola">
+          <div class="plat-script-label">📋 Mensagem direta para aluno da escola</div>
+          <button class="plat-copy-btn" onclick="copyScript('script-escola', this)">Copiar</button>
+          <pre>Oi, [NOME]! Como você está?
+
+Lembrei de você porque sei que está se preparando para o ENEM. Estou montando uma turma pequena de correção personalizada — são no máximo 8 alunos para conseguir dar atenção individual.
+
+Como você é meu aluno(a), tenho uma condição especial: a primeira redação eu corrijo de graça, com relatório completo das 5 competências e um plano personalizado.
+
+Sem compromisso. Se gostar do método, me conta. Tem interesse?</pre>
+        </div>
+      </div>
+
+      <div class="plat-gold-box">
+        <strong>🏆 Dica de ouro — turmas 3º ano</strong>
+        As turmas de 3º ano são seu ouro. Faltam meses para o ENEM e a urgência é real. Alunos com notas entre 500–700 querem desesperadamente chegar a 800+. Você tem a solução — e a credibilidade para entregá-la.
+      </div>
+    `
+  },
+
+  linkedin: {
+    icon: '🔵',
+    iconBg: '#EEF4FF',
+    title: 'LinkedIn',
+    subtitle: '⭐⭐⭐ Gratuito · Nicho de concursos · Ticket alto',
+    body: `
+      <div class="plat-section">
+        <div class="plat-section-title">📊 Por que o LinkedIn tem ticket maior</div>
+        <div class="plat-stat-row">
+          <div class="plat-stat-card"><span class="plat-stat-num">R$80+</span><div class="plat-stat-label">Ticket médio por correção</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">Concursos</span><div class="plat-stat-label">Nicho principal</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">Adultos</span><div class="plat-stat-label">Público com renda própria</div></div>
+        </div>
+        <div class="plat-tip-box">💡 No LinkedIn, seu público não é o estudante do ENEM — é o profissional que precisa passar em concursos públicos (Receita Federal, Banco do Brasil, Tribunais). Esses clientes pagam mais e são mais comprometidos.</div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">🗺️ Como se posicionar no LinkedIn</div>
+        <div class="plat-step">
+          <div class="plat-step-num">1</div>
+          <div class="plat-step-content">
+            <strong>Otimize seu headline (título do perfil)</strong>
+            <p>Em vez de "Professora de Português", use: <em>"Especialista em Redação para Concursos Públicos | ENEM | Professora com [X] anos de experiência"</em></p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">2</div>
+          <div class="plat-step-content">
+            <strong>Publique conteúdo técnico 3x por semana</strong>
+            <p>Dicas de redação oficial para concursos, diferenças entre redação ENEM e concurso, erros mais comuns em redações de concurseiros.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">3</div>
+          <div class="plat-step-content">
+            <strong>Conecte-se com concurseiros</strong>
+            <p>Busque: "concurseiro", "preparatório concursos", "estudante concurso público". Conecte-se e comente nos posts deles com dicas genuínas.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">4</div>
+          <div class="plat-step-content">
+            <strong>Faça conexão com preparatórios</strong>
+            <p>Conecte-se com donos e instrutores de cursinhos de concursos. Uma parceria pode te trazer dezenas de alunos de uma vez.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">📝 Post modelo para LinkedIn</div>
+        <div class="plat-script" id="script-li">
+          <div class="plat-script-label">📋 Post de autoridade para LinkedIn</div>
+          <button class="plat-copy-btn" onclick="copyScript('script-li', this)">Copiar</button>
+          <pre>A maioria dos concurseiros perde pontos na redação por 3 razões específicas.
+
+Depois de corrigir mais de 400 redações para candidatos de concursos públicos, identifiquei um padrão:
+
+1️⃣ Proposta de intervenção genérica
+(a banca quer soluções específicas e aplicáveis, não frases vagas)
+
+2️⃣ Argumentação sem dados concretos
+(usar estatísticas e referências específicas faz diferença na nota)
+
+3️⃣ Coesão fragmentada entre parágrafos
+(conectivos errados ou ausentes quebram a lógica do texto)
+
+Corrijo e oriento sua redação com feedback individualizado, no prazo de 48h.
+
+Interessados: me enviem uma mensagem direta. Tenho vagas disponíveis esta semana.
+
+#concursopublico #redacaooficial #concurseiros #preparatório</pre>
+        </div>
+      </div>
+
+      <div class="plat-gold-box">
+        <strong>💼 Nicho premium: redação para OAB</strong>
+        Advogados que fazem a prova da OAB precisam de redação. O ticket para esse público é de R$100–150 por correção. Posicione-se também nesse nicho com posts específicos.
+      </div>
+    `
+  },
+
+  freelas: {
+    icon: '🟢',
+    iconBg: '#F0FDF4',
+    title: '99Freelas / Workana',
+    subtitle: '⭐⭐⭐ Gratuito + Comissão · Renda passiva · Longo prazo',
+    body: `
+      <div class="plat-section">
+        <div class="plat-section-title">📊 Entendendo o modelo das plataformas</div>
+        <div class="plat-stat-row">
+          <div class="plat-stat-card"><span class="plat-stat-num">15–20%</span><div class="plat-stat-label">Comissão 99Freelas</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">20–30%</span><div class="plat-stat-label">Comissão Workana</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">Passivo</span><div class="plat-stat-label">Pedidos chegam sozinhos</div></div>
+        </div>
+        <div class="plat-tip-box">⚠️ Essas plataformas cobram comissão, mas te entregam alunos qualificados que já querem contratar. Use como canal complementar, não principal.</div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">🗺️ Como montar um perfil que converte</div>
+        <div class="plat-step">
+          <div class="plat-step-num">1</div>
+          <div class="plat-step-content">
+            <strong>Título do serviço — seja específico</strong>
+            <p>Em vez de "Aulas de Redação", use: <em>"Correção de Redação ENEM com Feedback pelas 5 Competências — Entrega em 48h"</em></p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">2</div>
+          <div class="plat-step-content">
+            <strong>Inclua portfólio (mesmo que fictício inicialmente)</strong>
+            <p>Crie 2–3 exemplos de feedback de redação (com nomes fictícios) mostrando seu estilo de correção. Alunos compram quando veem a entrega concreta.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">3</div>
+          <div class="plat-step-content">
+            <strong>Precifique competitivamente no início</strong>
+            <p>Comece 20–30% abaixo do mercado para conseguir as primeiras avaliações. Após 5 avaliações positivas, aumente o preço gradualmente.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">4</div>
+          <div class="plat-step-content">
+            <strong>Peça avaliação de cada cliente</strong>
+            <p>Após cada entrega: "Ficou satisfeito? Que tal deixar uma avaliação? Isso me ajuda muito a continuar o trabalho!" Avaliações são o ativo mais valioso nessas plataformas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">✅ Checklist de cadastro</div>
+        <ul class="plat-checklist">
+          <li>Foto profissional (sorrindo, fundo claro, boa iluminação)</li>
+          <li>Bio com formação, experiência e especialização em redação ENEM</li>
+          <li>Ao menos 2 serviços cadastrados: "correção avulsa" e "pacote 5 redações"</li>
+          <li>Prazo de entrega realista: 24h–48h (diferencial competitivo)</li>
+          <li>Portfólio com exemplos de feedback (pode ser anônimo)</li>
+          <li>Disponibilidade visível e resposta rápida a mensagens</li>
+        </ul>
+      </div>
+
+      <div class="plat-gold-box">
+        <strong>💡 Estratégia de migração</strong>
+        Use as plataformas para conseguir os primeiros alunos e avaliações. Depois de 3–6 meses com boas avaliações, tente migrar esses alunos para seu WhatsApp diretamente (verifique as regras de cada plataforma).
+      </div>
+    `
+  },
+
+  olx: {
+    icon: '📌',
+    iconBg: '#FFF8E7',
+    title: 'OLX / Classificados Locais',
+    subtitle: '⭐⭐⭐ Gratuito · Início rápido · Alunos locais com urgência',
+    body: `
+      <div class="plat-section">
+        <div class="plat-section-title">📊 Vantagem do canal local</div>
+        <div class="plat-stat-row">
+          <div class="plat-stat-card"><span class="plat-stat-num">Local</span><div class="plat-stat-label">Público da sua região</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">Urgência</span><div class="plat-stat-label">Alunos próximos ao ENEM</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">5 min</span><div class="plat-stat-label">Tempo para criar anúncio</div></div>
+        </div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">🗺️ Como criar um anúncio que converte</div>
+        <div class="plat-step">
+          <div class="plat-step-num">1</div>
+          <div class="plat-step-content">
+            <strong>Título do anúncio — use palavras-chave de busca</strong>
+            <p><em>"Correção de Redação ENEM — Professora formada com método comprovado | [Sua Cidade]"</em></p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">2</div>
+          <div class="plat-step-content">
+            <strong>Descrição completa e com provas</strong>
+            <p>Mencione: formação, tempo de experiência, número de redações corrigidas, depoimento de aluno (com permissão), e o que está incluído na correção.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">3</div>
+          <div class="plat-step-content">
+            <strong>Fotos profissionais do "serviço"</strong>
+            <p>Coloque uma foto sua (sorrindo, profissional) e fotos de exemplos de feedback enviado (com texto anônimo). Anúncios com fotos têm 3x mais contatos.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">4</div>
+          <div class="plat-step-content">
+            <strong>Atualize o anúncio semanalmente</strong>
+            <p>Anúncios recentes aparecem no topo da busca. Edite o anúncio toda semana (mude uma palavra) para manter a relevância.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">📝 Modelo de descrição para o anúncio</div>
+        <div class="plat-script" id="script-olx">
+          <div class="plat-script-label">📋 Descrição completa para OLX</div>
+          <button class="plat-copy-btn" onclick="copyScript('script-olx', this)">Copiar</button>
+          <pre>🎓 CORREÇÃO DE REDAÇÃO ENEM — PROFESSORA COM MÉTODO COMPROVADO
+
+Olá! Sou professora de Língua Portuguesa com experiência em correção de redações pelo método das 5 competências do ENEM.
+
+📋 O QUE VOCÊ RECEBE:
+• Correção detalhada pelas 5 competências (C1 a C5)
+• Nota estimada por competência
+• Feedback com sugestões específicas de melhoria
+• Orientações para a próxima redação
+• Entrega em até 48h por WhatsApp ou e-mail
+
+💰 VALORES:
+• 1 redação: R$45
+• Pacote 5 redações: R$130
+• Pacote 10 redações: R$220
+
+🎁 OFERTA DE INÍCIO: 1ª correção diagnóstica gratuita!
+
+📱 Entre em contato pelo WhatsApp ou pelo chat da OLX.
+Atendo online — não precisa sair de casa!</pre>
+        </div>
+      </div>
+
+      <div class="plat-gold-box">
+        <strong>📍 Também tente: cartazes em cursinhos</strong>
+        Imprima 10 cartazes A4 coloridos com QR Code para seu WhatsApp e peça permissão para colocar em murais de cursinhos populares da sua cidade. Custo: R$5. Retorno: potencialmente 5–10 leads.
+      </div>
+    `
+  },
+
+  preply: {
+    icon: '🎓',
+    iconBg: '#F5F3FF',
+    title: 'Preply / SuperProf',
+    subtitle: '⭐⭐⭐ Comissão 15–30% · Alunos qualificados · Visibilidade internacional',
+    body: `
+      <div class="plat-section">
+        <div class="plat-section-title">📊 Entendendo o modelo das plataformas de tutoria</div>
+        <div class="plat-stat-row">
+          <div class="plat-stat-card"><span class="plat-stat-num">15–30%</span><div class="plat-stat-label">Comissão cobrada</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">Alta</span><div class="plat-stat-label">Qualidade do aluno</div></div>
+          <div class="plat-stat-card"><span class="plat-stat-num">Avaliações</span><div class="plat-stat-label">Principal ativo</div></div>
+        </div>
+        <div class="plat-tip-box">💡 Use Preply e SuperProf principalmente para construir reputação com avaliações e depoimentos verificados. Esses depoimentos podem ser usados depois em outros canais para aumentar sua credibilidade.</div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">🗺️ Como se destacar nessas plataformas</div>
+        <div class="plat-step">
+          <div class="plat-step-num">1</div>
+          <div class="plat-step-content">
+            <strong>Crie um vídeo de apresentação de 60–90 segundos</strong>
+            <p>Perfis com vídeo recebem 5x mais contatos. Apresente-se, explique seu método de correção e por que você ajuda alunos a evoluírem na redação.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">2</div>
+          <div class="plat-step-content">
+            <strong>Especialize-se em 1 ou 2 nichos</strong>
+            <p>No Preply: "Redação ENEM" e "Redação para Concursos". Ser especialista converte mais do que ser generalista.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">3</div>
+          <div class="plat-step-content">
+            <strong>Ofereça a primeira aula com desconto</strong>
+            <p>No Preply, o preço da primeira aula pode ser diferente. Use essa opção para atrair os primeiros alunos e conseguir avaliações.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">4</div>
+          <div class="plat-step-content">
+            <strong>Responda a mensagens em menos de 2 horas</strong>
+            <p>Plataformas de tutoria ranqueiam professores que respondem rápido. Uma resposta lenta pode te mover para o fim da lista.</p>
+          </div>
+        </div>
+        <div class="plat-step">
+          <div class="plat-step-num">5</div>
+          <div class="plat-step-content">
+            <strong>Peça avaliação ao finalizar cada correção</strong>
+            <p>Envie: "Que tal deixar uma avaliação? Leva só 30 segundos e me ajuda muito a continuar ajudando alunos como você!"</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="plat-section">
+        <div class="plat-section-title">✅ Diferencial competitivo no Preply</div>
+        <ul class="plat-checklist">
+          <li>Entregue o feedback em formato de áudio (mensagem de voz) — poucos professores fazem isso</li>
+          <li>Envie um PDF de resumo junto com o feedback escrito</li>
+          <li>Crie um "plano de evolução" personalizado por aluno</li>
+          <li>Esteja disponível para dúvidas rápidas entre as sessões</li>
+        </ul>
+      </div>
+
+      <div class="plat-gold-box">
+        <strong>🌍 Alunos brasileiros no exterior</strong>
+        Muitos brasileiros no exterior precisam de redação para revalidar diplomas ou fazer concursos consulares. O Preply é uma ótima porta para acessar esse público que paga em dólar ou euro.
+      </div>
+    `
+  }
+};
+
+function openPlatModal(id) {
+  const data = platData[id];
+  if (!data) return;
+
+  const header = document.getElementById('plat-modal-header');
+  const body = document.getElementById('plat-modal-body');
+
+  header.innerHTML = `
+    <div class="plat-modal-icon" style="background:${data.iconBg}">${data.icon}</div>
+    <div class="plat-modal-title">
+      <h2>${data.title}</h2>
+      <p>${data.subtitle}</p>
+    </div>
+    <button class="plat-modal-close" onclick="closePlatModal()">✕</button>
+  `;
+
+  body.innerHTML = data.body;
+  document.getElementById('plat-modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePlatModal() {
+  document.getElementById('plat-modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closePlatModalOutside(e) {
+  if (e.target === document.getElementById('plat-modal-overlay')) closePlatModal();
+}
+
+function copyScript(id, btn) {
+  const el = document.getElementById(id);
+  const pre = el.querySelector('pre');
+  if (!pre) return;
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    btn.textContent = '✅ Copiado!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copiar';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+// Fechar modal com ESC
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closePlatModal();
+    closeModal();
+  }
+});
+</script>
+</body>
+</html>
